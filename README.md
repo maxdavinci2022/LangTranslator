@@ -33,6 +33,12 @@ Updates arrive through `langtranslator.meta.js`.
 
 The three hotkeys sit next to each other and are rebindable in Settings.
 
+## Translation engines
+
+Google, Bing, Google (alt) and MyMemory are tested at startup and every 20 minutes,
+and on demand. `Auto` uses the fastest healthy engine; a pinned engine falls back to
+the others when it fails. Page translation is progressive: translated blocks appear
+while the rest are still loading.
 ## Read aloud
 
 The menu contains a full speech panel:

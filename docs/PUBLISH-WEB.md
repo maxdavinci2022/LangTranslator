@@ -20,7 +20,7 @@ Type the full path in the name field; typing `/` creates a folder automatically.
 
 | Name field | Content source |
 | --- | --- |
-| `langtranslator.user.js` | the userscript, version 1.0.0 |
+| `langtranslator.user.js` | the userscript, current version |
 | `langtranslator.meta.js` | section 1 |
 | `assets/icon.svg` | section 2 |
 | `README.md` (edit the existing one) | section 3 |
@@ -59,7 +59,7 @@ required files exist. A red cross opens the log with a `FAIL ...` line explainin
 Repository → **Releases** → **Draft a new release**
 - Tag: `v1.0.0` (create new tag on publish)
 - Title: `LangTranslator 1.0.0`
-- Description: the `1.0.0` block from `CHANGELOG.md`
+- Description: the current version block from `CHANGELOG.md`
 - **Publish release**
 
 ## 6. Install link
@@ -81,5 +81,7 @@ fill the listing from `docs/GREASYFORK.md` → publish.
 3. `package.json`: same `version`.
 4. Add a block to `CHANGELOG.md`.
 5. Draft a release with the new tag.
+6. Update `PRIVACY.md`, `THIRD-PARTY-NOTICES.md` and `docs/SETTINGS.md` when endpoints or settings change, and `docs/GREASYFORK.md` for the listing.
+7. Upload the same `langtranslator.user.js` to the existing Greasy Fork script (Edit → paste → save).
 
-Users receive the update through `@updateURL`.
+GitHub users receive the update through `@updateURL`; Greasy Fork users through Greasy Fork.

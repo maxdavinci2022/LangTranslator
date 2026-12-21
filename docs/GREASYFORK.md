@@ -14,6 +14,7 @@ language defaults to your browser language, the source is detected automatically
 input fields the hotkey replaces the selected sentence in place, undo still works.
 
 - Tap = translate page, hold or the `⋯` badge = menu, drag = move the button
+- Whole-page translation is progressive: translated blocks appear as soon as they arrive
 - Resizable result window: drag the corner, double-click to reset
 - Read aloud: system voice / engine, speed 0.5x–2x, pitch, volume, Test and Stop, applied live
 - Vector SVG icons — no emoji fonts, no missing-glyph boxes
@@ -24,7 +25,7 @@ input fields the hotkey replaces the selected sentence in place, undo still work
 - Settings export and import as JSON
 - Hotkeys Alt+Z / Alt+X / Alt+C, all rebindable
 - Per-domain auto-translate and disable lists
-- Three endpoints with fallback, batching and caching, plus diagnostics
+- Four endpoints (Google, Google (alt), Bing, MyMemory), tested at startup and every 20 minutes; Auto uses the fastest healthy one, with fallback, batching, caching and diagnostics
 
 No accounts, no analytics. Only the text you translate leaves the device. Speech uses the
 browser engine; voices marked `cloud` are processed by your OS vendor.
@@ -38,6 +39,7 @@ browser engine; voices marked `cloud` are processed by your OS vendor.
 клавиша заменяет выделенное предложение на месте, отмена работает.
 
 - Тап = перевод страницы, удержание или значок `⋯` = меню, перетаскивание = перемещение
+- Страница переводится постепенно: готовые блоки появляются по мере готовности
 - Окно результата тянется за уголок, двойной клик — сброс
 - Озвучивание: голос / движок системы, скорость 0,5×–2×, тон, громкость, «Проверить» и «Остановить», применяются сразу
 - Векторные SVG-иконки — без эмодзи-шрифтов и «квадратиков»
@@ -48,7 +50,7 @@ browser engine; voices marked `cloud` are processed by your OS vendor.
 - Экспорт и импорт настроек в JSON
 - Хоткеи Alt+Z / Alt+X / Alt+C с переназначением
 - Списки автоперевода и отключения по доменам
-- Три сервиса с резервом, пакетами и кэшем, диагностика
+- Четыре сервиса (Google, Google (alt), Bing, MyMemory), проверяются при запуске и каждые 20 минут; «Авто» выбирает самый быстрый доступный, с резервом, пакетами, кэшем и диагностикой
 
 Без регистрации и аналитики. Наружу уходит только переводимый текст. Озвучивание идёт через
 движок браузера; голоса с пометкой `cloud` обрабатываются поставщиком ОС.

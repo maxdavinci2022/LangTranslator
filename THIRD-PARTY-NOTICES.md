@@ -30,5 +30,5 @@ SOFTWARE.
 
 ## Translation services
 
-The script sends text to public endpoints operated by Google and MyMemory.
+The script sends text to public endpoints operated by Google, Microsoft (Bing) and MyMemory.
 No code from those services is included.

@@ -3,6 +3,30 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning: [SemVer](https://semver.org/).
 
+## [1.1.0] - 2026-12-21
+
+Progressive page translation and translation-engine health checks.
+
+### Added
+- Engine health checks: all providers are tested at startup, every 20 minutes and on demand; Auto ranks healthy engines by measured latency, while a pinned engine falls back if it is cooling down.
+- Bing web translator as a fourth endpoint, with automatic token refresh, alongside Google, Google (alt) and MyMemory.
+- Progressive whole-page translation: ready batches are applied immediately, visible text first; batches that lose line alignment are split and retried recursively.
+- Bounded LRU translation cache, in-flight request deduplication, failure cooldowns and persisted engine health under `langtranslator.engineHealth.v1`.
+- Manual "Check engines" action and engine status with latency in Settings and Diagnostics.
+
+### Changed
+- Page translation uses 700-character / 12-node batches and no longer waits for the whole page before showing translated text.
+- All six interface locales gained engine labels, test results, status strings and help text.
+- Metadata targets both GitHub raw updates and the Greasy Fork listing; Bing is declared in `@connect`.
+
+### Fixed
+- Stale selection/menu responses can no longer overwrite a newer request.
+- Restoring the page during an active translation stops the remaining batches.
+- Reverse translation when the page is already in the target language, including target `en`.
+- The selection window respects the Result window setting, and removed dynamic nodes no longer keep stale state.
+- MyMemory HTML entities are decoded before display.
+
+[1.1.0]: https://github.com/maxdavinci2022/langtranslator/releases/tag/v1.1.0
 ## [1.0.0] - 2026-11-13
 
 First public release.

@@ -10,14 +10,22 @@ domain lists, translation provider and speech settings (voice, speed, pitch, vol
 
 Storage: the userscript manager, or `localStorage` when unavailable.
 The translation cache lives in memory and disappears with the tab.
+Engine health (last probe time, latency, success/failure count, cooldown, short error text)
+is stored under `langtranslator.engineHealth.v1` and shared between tabs.
 
 ## Sent over the network — translation
 
-Only the text being translated, to the first endpoint that answers:
+The following data leaves the device:
+
+- the text you translate (page nodes, selected text, input content), sent to the engines tried in order with fallback;
+- the fixed phrase `Hello world` (English to Spanish), sent to every endpoint for the engine speed test at startup, every 20 minutes and on demand;
+- the public `https://www.bing.com/translator` page, fetched to obtain a translation token; it contains no user text.
 
 | Endpoint | Payload |
 | --- | --- |
 | `https://translate.googleapis.com/translate_a/single` | text, source code, target code |
+| `https://www.bing.com/translator` | no user text; public translator page for a token |
+| `https://www.bing.com/ttranslatev3` | text, source/target language, token |
 | `https://translate.google.com/translate_a/single` | text, source code, target code |
 | `https://api.mymemory.translated.net/get` | text, language pair |
 
@@ -26,7 +34,6 @@ no identifiers.
 
 Auto-translate on selection sends only the selected fragment. Page translation sends
 visible text nodes plus `placeholder`, `title`, `alt`, `aria-label`. Password fields are never read.
-
 ## Read aloud
 
 Speech uses the browser's own `speechSynthesis`. The script opens no network connections

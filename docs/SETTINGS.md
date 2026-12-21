@@ -1,6 +1,7 @@
 # Settings reference
 
 Storage key: `langtranslator.settings.v1`
+Engine health: `langtranslator.engineHealth.v1` (probe time, latency, failure count, cooldown, short error text)
 Location: userscript manager storage, `localStorage` as a fallback.
 
 ## Export format
@@ -8,7 +9,7 @@ Location: userscript manager storage, `localStorage` as a fallback.
 ```json
 {
   "app": "langtranslator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "settings": { }
 }
 ```
@@ -35,7 +36,7 @@ values are validated and clamped, so a damaged file cannot break the script.
 | `bubSize` | object \| null | `null` | `{ w, h }`, 240–900 × 120–760, also limited by the viewport |
 | `autoSites` | string[] | `[]` | domains translated on load |
 | `blocked` | string[] | `[]` | domains where the script does not start |
-| `provider` | string | `auto` | `auto`, `g1`, `g2`, `mm` |
+| `provider` | string | `auto` | `auto`, `g1`, `bing`, `g2`, `mm` |
 | `tts.voice` | string | `""` | `voiceURI`, empty = auto by text language |
 | `tts.rate` | number | `1` | 0.5 – 2 |
 | `tts.pitch` | number | `1` | 0 – 2 |
@@ -49,17 +50,20 @@ values are validated and clamped, so a damaged file cannot break the script.
 | Id | Endpoint |
 | --- | --- |
 | `g1` | `https://translate.googleapis.com/translate_a/single` |
+| `bing` | `https://www.bing.com/ttranslatev3` (token from `https://www.bing.com/translator`) |
 | `g2` | `https://translate.google.com/translate_a/single` |
 | `mm` | `https://api.mymemory.translated.net/get` |
 
-`auto` tries them in order, remembers the one that answered and retries on 429 / 5xx.
-
+`auto` tests all four endpoints at startup and every 20 minutes, ranks available engines
+by the last probe latency and falls back to the next engine on failure. A pinned engine is
+tried first and also falls back if it is cooling down after errors. Engine health is stored
+under `langtranslator.engineHealth.v1`.
 ## Example
 
 ```json
 {
   "app": "langtranslator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "settings": {
     "ui": "ru",
     "target": "ru",
